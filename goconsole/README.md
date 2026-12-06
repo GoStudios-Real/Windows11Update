@@ -1,39 +1,40 @@
 # GoConsole Mode
 
-A command-line interface for **Windows 11 Update**, built with Microsoft tools:
+A **full-screen, Xbox-style dashboard** for Windows 11 Update, built with Microsoft Visual C++ (MSVC) and native Win32 GDI. It is the GoStudios/GoConsole-branded counterpart to Steam Big Picture / Xbox dashboard mode — but for managing the Windows 11 optimization update.
 
 - **Compiler:** Microsoft Visual C++ (MSVC) `cl.exe` 14.44
 - **Toolset:** Visual Studio Build Tools 2022 (`v143`)
 - **SDK:** Windows SDK 10.0.26100.0
-- **Language:** C++17, x64
+- **Framework:** Native Win32 (no external UI framework)
+- **Platform:** Windows x64, full-screen
 
-## Commands
+## What it does
 
-| Command | Description |
-|---------|-------------|
-| `goconsole status` | Show installation state and service status |
-| `goconsole install` | Run the signed installer (requires administrator) |
-| `goconsole verify` | Verify the uninstall registry entry and services |
-| `goconsole undo` | Restore all reversible changes |
-| `goconsole versions` | List all versions with KB numbers and status |
-| `goconsole info` | Show GoConsole version and build toolchain |
-| `goconsole help` | Show the help screen |
+| Tile | Action |
+|------|--------|
+| **Install update** | Runs the signed installer (prompts for confirmation, requires admin) |
+| **Verify** | Shows live registry entry and version from the installed update |
+| **Undo changes** | Restores services, hibernation and telemetry (requires admin) |
+| **Version history** | Lists 26H2.3, 26H2.2, 26H2.1 and the planned 26H2.4 |
+| **System status** | Live installation state, service status, privilege and toolchain |
+| **Refresh** | Reloads the current system state (also refreshes every 30 s) |
+| **Website** | Opens the Windows 11 Update page in the browser |
 
-Short forms: `-s`, `-i`, `-v`, `-u`, `-l`, `-h`, `/?`.
+The dashboard reads real system state through PowerShell (`-EncodedCommand`) and Win32 APIs. It never modifies the system without an explicit confirmation.
 
-## Usage
+## Controls
 
-Put `goconsole.exe` and `Windows11FastLight-Setup.ps1` in the same directory:
+| Input | Action |
+|-------|--------|
+| Arrow keys / WASD | Navigate the tile grid |
+| Mouse click | Select a tile |
+| Enter / Space | Activate focused tile; confirm dialog; re-run detail action |
+| Esc / Backspace | Back from detail view; close dialog; exit from home |
+| F5 | Refresh state |
+| F11 | Toggle fullscreen |
+| Alt+F4 | Quit |
 
-```bat
-goconsole status
-goconsole verify
-goconsole versions
-```
-
-`install` and `undo` require administrator rights, checked via the Win32 `CheckTokenMembership` API.
-
-## Building from source
+## Build from source
 
 Install the C++ compiler component if needed:
 
@@ -44,12 +45,16 @@ setup.exe modify --installPath "C:\Program Files (x86)\Microsoft Visual Studio\2
 
 Then run `build.bat`. Output: `bin\goconsole.exe`.
 
-`build.bat` uses a response file so paths containing spaces are parsed correctly by `cl.exe`.
+`build.bat` uses a response file so paths containing spaces are parsed correctly by `cl.exe`. You can also open `GoConsole.vcxproj` in Visual Studio and build **Release|x64**.
 
-## Implementation notes
+## Layout
 
-- Win32 `CreateProcessA` + anonymous pipes run PowerShell commands and capture output.
-- `CheckTokenMembership` performs the administrator check.
-- `GetModuleFileNameA` locates the installer next to the executable.
-- Console output uses `SetConsoleTextAttribute`.
-- `install` calls `Windows11FastLight-Setup.ps1 -Silent`; the CLI never modifies the system directly.
+Full-screen window with:
+- Header: GoConsole Mode branding, page title, toolchain line, ADMIN/USER and version badges
+- Hero card: "FAST / QUICK / LIGHT" with live install status and service states
+- Seven navigation tiles with vector icons and a glowing focus ring (Xbox-style)
+- Detail view for action results, version history and system status
+- Confirmation dialog for install/undo (Cancel / Confirm)
+- Footer with navigation hints, current status and build info
+
+Colours: Xbox blue accents, GoStudios cyan and lime, dark navy gradient background.

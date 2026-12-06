@@ -61,21 +61,23 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <section class="section" id="goconsole"><div class="wrap">
   <p class="eyebrow">Command line / MSVC</p>
   <h2>GoConsole Mode</h2>
-  <p class="muted">A small C++ CLI for the update, built with Microsoft Visual C++ (MSVC) and the Windows SDK. Control install, verification and rollback from a terminal.</p>
-  <table class="table"><thead><tr><th>Command</th><th>Action</th></tr></thead><tbody>
-    <tr><td><code>goconsole status</code></td><td>Show installed version and service state</td></tr>
-    <tr><td><code>goconsole install</code></td><td>Run the signed installer (admin required)</td></tr>
-    <tr><td><code>goconsole verify</code></td><td>Verify registry entry and services</td></tr>
-    <tr><td><code>goconsole undo</code></td><td>Restore all reversible changes</td></tr>
-    <tr><td><code>goconsole versions</code></td><td>List every version with KB numbers</td></tr>
-    <tr><td><code>goconsole info</code></td><td>Show build toolchain details</td></tr>
+  <p class="muted">A full-screen, Xbox-style dashboard for the update — the GoStudios/GoConsole-branded answer to Steam Big Picture or Xbox dashboard mode. Built with Microsoft Visual C++ and native Win32, no external UI framework.</p>
+  <table class="table"><thead><tr><th>Tile</th><th>Action</th></tr></thead><tbody>
+    <tr><td><code>Install update</code></td><td>Run the signed installer (confirmation, admin required)</td></tr>
+    <tr><td><code>Verify</code></td><td>Show live registry entry and version</td></tr>
+    <tr><td><code>Undo changes</code></td><td>Restore services, hibernation and telemetry</td></tr>
+    <tr><td><code>Version history</code></td><td>Browse all releases and the planned one</td></tr>
+    <tr><td><code>System status</code></td><td>Live install state, services and privilege</td></tr>
+    <tr><td><code>Refresh</code></td><td>Reload state (also auto-refreshes every 30 s)</td></tr>
+    <tr><td><code>Website</code></td><td>Open this page in the browser</td></tr>
   </tbody></table>
-  <pre><code><span class="cmd">&gt;</span> goconsole status
-  [OK] Installed: Windows 11 Update 26H2.3
-       DiagTrack=Stopped/Disabled
-       SysMain=Stopped/Disabled
-       WSearch=Stopped/Disabled</code></pre>
-  <p class="muted">Built with MSVC 14.44, Visual Studio Build Tools 2022 and Windows SDK 10.0.26100.0. Run <code>goconsole\build.bat</code> to compile from source — no IDE required.</p>
+  <pre><code><span class="cmd">GoConsole Mode</span>   v1.1  -  Windows 11 Update 26H2.3
+  [OK] Installed 26H2.3
+  Services: DiagTrack=Stopped  SysMain=Stopped  WSearch=Stopped
+
+  Navigate: Arrow keys / WASD / Mouse     Select: Enter / A
+  F11: Fullscreen     Esc: Exit</code></pre>
+  <p class="muted">Xbox-blue tiles with glowing focus rings, live system data and confirmation dialogs. Built with MSVC 14.44, Visual Studio Build Tools 2022 and Windows SDK 10.0.26100.0. Run <code>goconsole\build.bat</code> to compile from source — no IDE required.</p>
   <div class="links"><a href="https://github.com/GoStudios-Real/Windows11Update/tree/master/goconsole">GoConsole source</a><a href="https://github.com/GoStudios-Real/Windows11Update/releases/latest/download/goconsole.exe">Download goconsole.exe</a></div>
 </div></section>
 <section class="section" id="links"><div class="wrap">

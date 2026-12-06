@@ -31,7 +31,7 @@ set RSP=%~dp0obj\cl.rsp
   echo /Fe"%~dp0bin\goconsole.exe"
   echo /Fo"%~dp0obj\\"
   echo "%SRC%"
-  echo /link /SUBSYSTEM:CONSOLE /MACHINE:X64 /OPT:REF /OPT:ICF Advapi32.lib Shell32.lib /LIBPATH:"%VC%\lib\x64" /LIBPATH:"%SDK%\Lib\%SDKVER%\um\x64" /LIBPATH:"%SDK%\Lib\%SDKVER%\ucrt\x64"
+  echo /link /SUBSYSTEM:WINDOWS /MACHINE:X64 /OPT:REF /OPT:ICF Advapi32.lib Shell32.lib Comctl32.lib Gdi32.lib Msimg32.lib User32.lib /LIBPATH:"%VC%\lib\x64" /LIBPATH:"%SDK%\Lib\%SDKVER%\um\x64" /LIBPATH:"%SDK%\Lib\%SDKVER%\ucrt\x64"
 ) > "%RSP%"
 
 echo Building GoConsole.exe with MSVC 14.44 ...

@@ -124,16 +124,9 @@ Microsoft's official Windows 11 page: <https://www.microsoft.com/en-us/software-
 
 ## GoConsole Mode
 
-A small C++ command-line companion for the update, built with **Microsoft Visual C++ (MSVC)** and the **Windows SDK**. No IDE is required to run it.
+A **full-screen, Xbox-style dashboard** for the update — GoConsole/GoStudios branded, like Steam Big Picture or Xbox dashboard mode. Built with **Microsoft Visual C++ (MSVC)** and native Win32, with no external UI framework.
 
-```
-goconsole status     # show version and service state
-goconsole install    # apply the update (requires administrator)
-goconsole verify     # verify registry entry and services
-goconsole undo       # restore all reversible changes
-goconsole versions   # list every version
-goconsole info       # show build and toolchain details
-```
+Tiles: **Install update**, **Verify**, **Undo changes**, **Version history**, **System status**, **Refresh**, **Website**. Navigate with arrow keys / WASD / mouse, activate with Enter, toggle fullscreen with F11, exit with Esc. Install and undo ask for confirmation and require administrator rights.
 
 Place `goconsole.exe` and `Windows11FastLight-Setup.ps1` in the same folder. To build from source:
 
