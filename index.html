@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Windows 11 Update - Faster, Quicker, Lighter</title>
-<meta name="description" content="Free, reversible Windows 11 optimisation package. 12 tweaks, ~11 KB, MIT licensed. Community project, not affiliated with Microsoft.">
+<title>Windows 11 Update 26H2.4 - Faster, Quicker, Lighter</title>
+<meta name="description" content="Free, reversible Windows 11 optimisation package. 14 tweaks, profile presets, offline rollback, ~11 KB, MIT licensed. Community project, not affiliated with Microsoft.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305070d'/><path d='M50 18l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%2300c9db'/><circle cx='82' cy='24' r='6' fill='%237ed321'/><circle cx='18' cy='76' r='6' fill='%237ed321'/></svg>">
 <style>
@@ -38,41 +38,75 @@ pre{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;pa
 .table th,.table td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
 .table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
 .table code{color:var(--cyan)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font:11px monospace;letter-spacing:1px;background:rgba(0,201,219,.12);border:1px solid var(--cyan);color:var(--cyan)}
+.new{color:var(--lime);font-weight:700}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 <header><div class="wrap header-inner">
   <a class="brand" href="https://gostudios-real.github.io/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 5.8L20 10l-6.1 2.2L12 18l-1.9-5.8L4 10l6.1-2.2z" fill="currentColor"/></svg></span><span>Windows 11 Update</span></a>
-  <nav><a href="#features">Features</a><a href="#goconsole">GoConsole</a><a href="#links">Links</a><a href="https://gostudios-real.github.io/">GoStudios hub</a></nav>
+  <nav><a href="#features">Features</a><a href="#versions">Versions</a><a href="#goconsole">GoConsole</a><a href="#links">Links</a><a href="https://gostudios-real.github.io/">GoStudios hub</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
-  <p class="eyebrow">Performance / Windows 11</p>
+  <p class="eyebrow">Performance / Windows 11 / <span class="badge">26H2.4</span></p>
   <h1>Windows 11, made lighter.</h1>
-  <p class="lede">Twelve reversible optimisations in one small signed package. No system files deleted, no reboot required.</p>
-  <div><a class="btn btn-primary" href="https://github.com/GoStudios-Real/Windows11Update/releases/latest">Download latest</a><a class="btn btn-ghost" href="https://github.com/GoStudios-Real/Windows11Update">Source</a></div>
+  <p class="lede">Fourteen reversible optimisations, profile presets and an offline rollback snapshot in one small signed package. No system files deleted, no reboot required.</p>
+  <div><a class="btn btn-primary" href="https://github.com/GoStudios-Real/Windows11Update/releases/latest">Download latest</a><a class="btn btn-ghost" href="#versions">See what's new</a><a class="btn btn-ghost" href="https://github.com/GoStudios-Real/Windows11Update">Source</a></div>
 </div></section>
+
 <section class="section" id="features"><div class="wrap">
   <h2>Features</h2>
   <p class="muted">Applied in one pass, each change is a registry value or service start type and can be undone.</p>
-  <ul class="list"><li><b>Disable telemetry & data collection</b></li><li><b>Disable unnecessary startup apps</b></li><li><b>Disable unnecessary services</b></li><li><b>Optimise visual effects</b></li><li><b>Disable tips, tricks & suggestions</b></li><li><b>Optimise SSD drives</b></li><li><b>Disable hibernation</b></li><li><b>Clean temporary files</b></li><li><b>Disable background apps</b></li><li><b>Optimise network</b></li><li><b>Optimise search indexing</b></li><li><b>Optimise memory management</b></li></ul>
+  <ul class="list">
+    <li><b>Disable telemetry & data collection</b></li>
+    <li><b>Disable unnecessary startup apps</b></li>
+    <li><b>Disable unnecessary services</b></li>
+    <li><b>Optimise visual effects</b></li>
+    <li><b>Disable tips, tricks & suggestions</b></li>
+    <li><b>Optimise SSD drives</b></li>
+    <li><b>Disable hibernation</b></li>
+    <li><b>Clean temporary files</b></li>
+    <li><b>Disable background apps</b></li>
+    <li><b>Optimise network</b></li>
+    <li><b>Optimise search indexing</b></li>
+    <li><b>Optimise memory management</b></li>
+    <li><b class="new">NEW — Profile presets + offline rollback snapshot</b></li>
+    <li><b class="new">NEW — Scheduled maintenance + gaming/performance mode</b></li>
+  </ul>
+  <p class="muted" style="margin-top:18px">Choose <code>Balanced</code>, <code>Performance</code> or <code>Privacy</code> when installing:</p>
+  <pre><code>powershell -ExecutionPolicy Bypass -File Windows11FastLight-Setup.ps1 -Preset Performance</code></pre>
+  <p class="muted">Before any change, 26H2.4 saves your service states, telemetry value and hibernation status to <code>%PROGRAMDATA%\Windows11FastLight\Rollback\snapshot-26H2.4.txt</code>.</p>
 </div></section>
+
+<section class="section" id="versions"><div class="wrap">
+  <h2>Versions</h2>
+  <table class="table"><thead><tr><th>Version</th><th>KB</th><th>Status</th><th>Notes</th></tr></thead><tbody>
+    <tr><td><code>26H2.4</code></td><td>KB5000008</td><td><span class="new">LATEST</span></td><td>14 optimizations, presets, rollback snapshot, scheduled maintenance, gaming mode</td></tr>
+    <tr><td><code>26H2.3</code></td><td>KB5000007</td><td>superseded</td><td>12 optimizations, signed installer, undo guide</td></tr>
+    <tr><td><code>26H2.2</code></td><td>KB5000006</td><td>superseded</td><td>Memory/page-file tuning, telemetry policy</td></tr>
+    <tr><td><code>26H2.1</code></td><td>KB5000005</td><td>superseded</td><td>Initial public build</td></tr>
+  </tbody></table>
+  <p class="muted" style="margin-top:14px">Every release is cumulative — the latest includes everything from earlier versions.</p>
+</div></section>
+
 <section class="section" id="goconsole"><div class="wrap">
-  <p class="eyebrow">Command line / MSVC</p>
+  <p class="eyebrow">Full screen / MSVC</p>
   <h2>GoConsole Mode</h2>
   <p class="muted">A full-screen, Xbox-style dashboard for the update — the GoStudios/GoConsole-branded answer to Steam Big Picture or Xbox dashboard mode. Built with Microsoft Visual C++ and native Win32, no external UI framework.</p>
   <table class="table"><thead><tr><th>Tile</th><th>Action</th></tr></thead><tbody>
-    <tr><td><code>Install update</code></td><td>Run the signed installer (confirmation, admin required)</td></tr>
+    <tr><td><code>Install update</code></td><td>Run the signed installer with the selected preset (admin required)</td></tr>
     <tr><td><code>Verify</code></td><td>Show live registry entry and version</td></tr>
     <tr><td><code>Undo changes</code></td><td>Restore services, hibernation and telemetry</td></tr>
-    <tr><td><code>Version history</code></td><td>Browse all releases and the planned one</td></tr>
+    <tr><td><code>Version history</code></td><td>Browse all four releases</td></tr>
     <tr><td><code>System status</code></td><td>Live install state, services and privilege</td></tr>
     <tr><td><code>Refresh</code></td><td>Reload state (also auto-refreshes every 30 s)</td></tr>
+    <tr><td><code class="new">Select preset</code></td><td><span class="new">NEW</span> — cycle Balanced / Performance / Privacy</td></tr>
     <tr><td><code>Website</code></td><td>Open this page in the browser</td></tr>
   </tbody></table>
-  <pre><code><span class="cmd">GoConsole Mode</span>   v1.1  -  Windows 11 Update 26H2.3
-  [OK] Installed 26H2.3
+  <pre><code><span class="cmd">GoConsole Mode</span>   v1.2  -  Windows 11 Update 26H2.4
+  [OK] Installed 26H2.4
   Services: DiagTrack=Stopped  SysMain=Stopped  WSearch=Stopped
 
   Navigate: Arrow keys / WASD / Mouse     Select: Enter / A
@@ -80,11 +114,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <p class="muted">Xbox-blue tiles with glowing focus rings, live system data and confirmation dialogs. Built with MSVC 14.44, Visual Studio Build Tools 2022 and Windows SDK 10.0.26100.0. Run <code>goconsole\build.bat</code> to compile from source — no IDE required.</p>
   <div class="links"><a href="https://github.com/GoStudios-Real/Windows11Update/tree/master/goconsole">GoConsole source</a><a href="https://github.com/GoStudios-Real/Windows11Update/releases/latest/download/goconsole.exe">Download goconsole.exe</a></div>
 </div></section>
+
 <section class="section" id="links"><div class="wrap">
   <h2>Links</h2>
   <div class="links"><a href="https://github.com/GoStudios-Real/Windows11Update">Repository</a><a href="https://github.com/GoStudios-Real/Windows11Update/releases/latest">Latest release</a><a href="https://gostudios-real.github.io/">GoStudios hub</a></div>
 </div></section>
 </main>
-<footer><div class="wrap">OpenCode-maintained page for Windows 11 Update. Part of the GoStudios-Real ecosystem. &copy; GoStudios.</div></footer>
+<footer><div class="wrap">OpenCode-maintained page for Windows 11 Update. Part of the GoStudios-Real ecosystem. &copy; 2026 GoStudios. Windows and Windows 11 are trademarks of Microsoft Corporation; this project is not affiliated with Microsoft.</div></footer>
 </body>
 </html>

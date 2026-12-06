@@ -33,8 +33,8 @@ namespace fs = std::filesystem;
 // ----------------------------- constants -------------------------------------
 static const wchar_t* APP_TITLE   = L"GoConsole Mode";
 static const wchar_t* UPDATE_NAME = L"Windows 11 Update";
-static const wchar_t* UPDATE_VER  = L"26H2.3";
-static const wchar_t* UPDATE_KB   = L"KB5000007";
+static const wchar_t* UPDATE_VER  = L"26H2.4";
+static const wchar_t* UPDATE_KB   = L"KB5000008";
 static const wchar_t* REPO_URL    = L"https://github.com/GoStudios-Real/Windows11Update";
 static const wchar_t* SITE_URL    = L"https://gostudios-real.github.io/Windows11Update/";
 static const wchar_t* UNINSTALL_KEY =
@@ -177,7 +177,7 @@ struct Tile {
     std::wstring title;
     std::wstring subtitle;
     int icon;       // 0..9
-    int action;     // 0..6
+    int action;     // 0..7
     Col accent;
 };
 
@@ -189,16 +189,20 @@ enum Action {
     ACT_STATUS,
     ACT_REFRESH,
     ACT_WEBSITE,
+    ACT_PRESET,
 };
+
+static std::wstring g_preset = L"Balanced";
 
 static std::vector<Tile> g_tiles = {
     { L"Install update",   L"Apply the signed optimization package",  0, ACT_INSTALL,  C_ACCENT },
     { L"Verify",           L"Check version and service state",        1, ACT_VERIFY,   C_ACCENT2 },
     { L"Undo changes",     L"Restore services and telemetry",         2, ACT_UNDO,     C_AMBER  },
-    { L"Version history",  L"26H2.3, 26H2.2, 26H2.1 and planned",     3, ACT_VERSIONS, C_ACCENT },
+    { L"Version history",  L"26H2.4, 26H2.3, 26H2.2 and 26H2.1",     3, ACT_VERSIONS, C_ACCENT },
     { L"System status",    L"Live installation and services",         4, ACT_STATUS,   C_LIME   },
     { L"Refresh",          L"Reload current system state",            5, ACT_REFRESH,  C_ACCENT2 },
-    { L"Website",          L"Open the Windows 11 Update page",        6, ACT_WEBSITE,  C_ACCENT },
+    { L"Select preset",    L"Balanced / Performance / Privacy",       6, ACT_PRESET,   C_LIME   },
+    { L"Website",          L"Open the Windows 11 Update page",        7, ACT_WEBSITE,  C_ACCENT },
 };
 
 // ----------------------------- state -----------------------------------------
@@ -373,7 +377,7 @@ static void drawHome(HDC hdc) {
     int hx = 48, hy = 150, hw = g_w - 96, hh = 118;
     roundRect(hdc, hx, hy, hw, hh, 16, cr(C_PANEL), cr(C_ACCENT), 2);
     textOut(hdc, hx + 26, hy + 20, L"FAST  /  QUICK  /  LIGHT", 14, C_ACCENT2, true);
-    textOut(hdc, hx + 26, hy + 48, L"12 reversible optimizations in one signed package", 22, C_TEXT, true);
+    textOut(hdc, hx + 26, hy + 48, L"14 reversible optimizations in one signed package", 22, C_TEXT, true);
     textOut(hdc, hx + 26, hy + 84, L"Status: " + g.installedVersion, 15, C_MUTED);
     std::wstring svc = g.services;
     if (svc.size() > 80) svc = svc.substr(0, 80) + L"...";
@@ -399,7 +403,7 @@ static void drawHome(HDC hdc) {
     // footer
     textOut(hdc, 48, g_h - 62, L"\u2190 \u2192 \u2191 \u2193 / WASD  Navigate      Enter / A  Select      F11  Fullscreen      Esc  Exit", 14, C_MUTED);
     textOut(hdc, 48, g_h - 36, g.statusLine, 13, C_ACCENT2);
-    textRight(hdc, g_w - 48, g_h - 36, L"GoConsole v1.1  |  " + std::wstring(UPDATE_KB), 13, C_MUTED);
+    textRight(hdc, g_w - 48, g_h - 36, L"GoConsole v1.2  |  " + std::wstring(UPDATE_KB), 13, C_MUTED);
 }
 
 static void drawDetail(HDC hdc) {
@@ -540,17 +544,18 @@ static void doAction(int action) {
 
     case ACT_VERSIONS:
         setDetail(L"Version history", {
-            L"26H2.3   KB5000007   LATEST",
+            L"26H2.4   KB5000008   LATEST",
+            L"   14 optimizations, presets, offline rollback snapshot",
+            L"   scheduled maintenance, gaming/performance mode",
+            L"",
+            L"26H2.3   KB5000007   superseded",
             L"   12 optimizations, signed installer, undo guide",
             L"",
             L"26H2.2   KB5000006   superseded",
             L"   Memory/page-file tuning, telemetry policy",
             L"",
             L"26H2.1   KB5000005   superseded",
-            L"   Initial public build",
-            L"",
-            L"26H2.4   planned",
-            L"   Profile presets, offline rollback"
+            L"   Initial public build"
         });
         break;
 
@@ -588,9 +593,9 @@ static void doAction(int action) {
             return;
         }
         showDialog(L"Install Windows 11 Update",
-                   L"Apply all 12 optimizations to this PC?\n"
-                   L"The installer is signed and changes are\n"
-                   L"reversible via the Undo option.");
+                   L"Apply 14 optimizations with preset: " + g_preset + L"\n"
+                   L"The installer is signed and saves an offline\n"
+                   L"rollback snapshot before making changes.");
         break;
     }
 
@@ -604,6 +609,26 @@ static void doAction(int action) {
         showDialog(L"Undo changes",
                    L"Restore services, hibernation and telemetry\n"
                    L"to their previous state?");
+        break;
+    }
+
+    case ACT_PRESET: {
+        if (g_preset == L"Balanced") g_preset = L"Performance";
+        else if (g_preset == L"Performance") g_preset = L"Privacy";
+        else g_preset = L"Balanced";
+        g_tiles[6].subtitle = g_preset + L" (click to change)";
+        g.statusLine = L"Preset: " + g_preset;
+        setDetail(L"Install preset", {
+            L"Selected preset: " + g_preset,
+            L"",
+            L"Balanced   - 14 core optimizations",
+            L"Performance - adds scheduled maintenance",
+            L"             and Game DVR / responsiveness tuning",
+            L"Privacy    - telemetry-focused configuration",
+            L"",
+            L"Click this tile again to cycle presets.",
+            L"The preset is applied when you Install."
+        });
         break;
     }
 
@@ -628,7 +653,7 @@ static void runConfirmedAction() {
         std::wstring out;
         if (action == ACT_INSTALL) {
             std::wstring setup = exeDir() + L"\\" + SETUP_FILE;
-            out = runPS(L"& '" + setup + L"' -Silent");
+            out = runPS(L"& '" + setup + L"' -Silent -Preset '" + g_preset + L"'");
             setDetail(L"Install result", {
                 L"[OK] Signed installer executed.",
                 L"",

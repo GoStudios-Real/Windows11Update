@@ -12,12 +12,13 @@ A **full-screen, Xbox-style dashboard** for Windows 11 Update, built with Micros
 
 | Tile | Action |
 |------|--------|
-| **Install update** | Runs the signed installer (prompts for confirmation, requires admin) |
+| **Install update** | Runs the signed installer with the selected preset (confirmation, requires admin) |
 | **Verify** | Shows live registry entry and version from the installed update |
 | **Undo changes** | Restores services, hibernation and telemetry (requires admin) |
-| **Version history** | Lists 26H2.3, 26H2.2, 26H2.1 and the planned 26H2.4 |
+| **Version history** | Lists 26H2.4, 26H2.3, 26H2.2 and 26H2.1 |
 | **System status** | Live installation state, service status, privilege and toolchain |
 | **Refresh** | Reloads the current system state (also refreshes every 30 s) |
+| **Select preset** | Cycles Balanced / Performance / Privacy for the next install |
 | **Website** | Opens the Windows 11 Update page in the browser |
 
 The dashboard reads real system state through PowerShell (`-EncodedCommand`) and Win32 APIs. It never modifies the system without an explicit confirmation.
