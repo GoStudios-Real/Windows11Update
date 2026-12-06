@@ -1,0 +1,6 @@
+goconsole/obj/
+goconsole/bin/*.obj
+goconsole/bin/*.exp
+goconsole/bin/*.lib
+goconsole/bin/*.pdb
+goconsole/bin/*.ilk
