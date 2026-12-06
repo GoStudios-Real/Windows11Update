@@ -32,13 +32,19 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:10px 0 14px}
 .list li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
 .list li b{color:var(--text)}
 .links a{display:inline-block;margin:4px 8px 4px 0;color:var(--cyan);text-decoration:none;font-weight:600}
+pre{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;color:var(--text);font:13px Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.cmd{color:var(--lime)}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+.table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.table code{color:var(--cyan)}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 <header><div class="wrap header-inner">
   <a class="brand" href="https://gostudios-real.github.io/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 5.8L20 10l-6.1 2.2L12 18l-1.9-5.8L4 10l6.1-2.2z" fill="currentColor"/></svg></span><span>Windows 11 Update</span></a>
-  <nav><a href="#features">Features</a><a href="#links">Links</a><a href="https://gostudios-real.github.io/">GoStudios hub</a></nav>
+  <nav><a href="#features">Features</a><a href="#goconsole">GoConsole</a><a href="#links">Links</a><a href="https://gostudios-real.github.io/">GoStudios hub</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -51,6 +57,26 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <h2>Features</h2>
   <p class="muted">Applied in one pass, each change is a registry value or service start type and can be undone.</p>
   <ul class="list"><li><b>Disable telemetry & data collection</b></li><li><b>Disable unnecessary startup apps</b></li><li><b>Disable unnecessary services</b></li><li><b>Optimise visual effects</b></li><li><b>Disable tips, tricks & suggestions</b></li><li><b>Optimise SSD drives</b></li><li><b>Disable hibernation</b></li><li><b>Clean temporary files</b></li><li><b>Disable background apps</b></li><li><b>Optimise network</b></li><li><b>Optimise search indexing</b></li><li><b>Optimise memory management</b></li></ul>
+</div></section>
+<section class="section" id="goconsole"><div class="wrap">
+  <p class="eyebrow">Command line / MSVC</p>
+  <h2>GoConsole Mode</h2>
+  <p class="muted">A small C++ CLI for the update, built with Microsoft Visual C++ (MSVC) and the Windows SDK. Control install, verification and rollback from a terminal.</p>
+  <table class="table"><thead><tr><th>Command</th><th>Action</th></tr></thead><tbody>
+    <tr><td><code>goconsole status</code></td><td>Show installed version and service state</td></tr>
+    <tr><td><code>goconsole install</code></td><td>Run the signed installer (admin required)</td></tr>
+    <tr><td><code>goconsole verify</code></td><td>Verify registry entry and services</td></tr>
+    <tr><td><code>goconsole undo</code></td><td>Restore all reversible changes</td></tr>
+    <tr><td><code>goconsole versions</code></td><td>List every version with KB numbers</td></tr>
+    <tr><td><code>goconsole info</code></td><td>Show build toolchain details</td></tr>
+  </tbody></table>
+  <pre><code><span class="cmd">&gt;</span> goconsole status
+  [OK] Installed: Windows 11 Update 26H2.3
+       DiagTrack=Stopped/Disabled
+       SysMain=Stopped/Disabled
+       WSearch=Stopped/Disabled</code></pre>
+  <p class="muted">Built with MSVC 14.44, Visual Studio Build Tools 2022 and Windows SDK 10.0.26100.0. Run <code>goconsole\build.bat</code> to compile from source — no IDE required.</p>
+  <div class="links"><a href="https://github.com/GoStudios-Real/Windows11Update/tree/master/goconsole">GoConsole source</a><a href="https://github.com/GoStudios-Real/Windows11Update/releases/latest/download/goconsole.exe">Download goconsole.exe</a></div>
 </div></section>
 <section class="section" id="links"><div class="wrap">
   <h2>Links</h2>

@@ -122,6 +122,28 @@ Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection
 
 Microsoft's official Windows 11 page: <https://www.microsoft.com/en-us/software-download/windows11>
 
+## GoConsole Mode
+
+A small C++ command-line companion for the update, built with **Microsoft Visual C++ (MSVC)** and the **Windows SDK**. No IDE is required to run it.
+
+```
+goconsole status     # show version and service state
+goconsole install    # apply the update (requires administrator)
+goconsole verify     # verify registry entry and services
+goconsole undo       # restore all reversible changes
+goconsole versions   # list every version
+goconsole info       # show build and toolchain details
+```
+
+Place `goconsole.exe` and `Windows11FastLight-Setup.ps1` in the same folder. To build from source:
+
+```bat
+cd goconsole
+build.bat
+```
+
+`build.bat` calls `cl.exe` from Visual Studio Build Tools 2022 with the Windows 10.0.26100.0 SDK. Requires the `Microsoft.VisualStudio.Component.VC.Tools.x86.x64` component.
+
 ## License
 
 MIT License — Copyright (c) 2026 GoStudios. Windows and Windows 11 are trademarks of Microsoft Corporation.

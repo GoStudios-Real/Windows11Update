@@ -1,0 +1,14 @@
+/nologo
+/EHsc
+/O2
+/std:c++17
+/W3
+/D_WIN32_WINNT=0x0A00
+/I"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include"
+/I"C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um"
+/I"C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared"
+/I"C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt"
+/Fe"C:\Users\RhysC\Documents\GitHub\Windows11FastLightUpdate\goconsole\bin\goconsole.exe"
+/Fo"C:\Users\RhysC\Documents\GitHub\Windows11FastLightUpdate\goconsole\obj\\"
+"C:\Users\RhysC\Documents\GitHub\Windows11FastLightUpdate\goconsole\GoConsole.cpp"
+/link /SUBSYSTEM:CONSOLE /MACHINE:X64 /OPT:REF /OPT:ICF Advapi32.lib Shell32.lib /LIBPATH:"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\lib\x64" /LIBPATH:"C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64" /LIBPATH:"C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\ucrt\x64"
