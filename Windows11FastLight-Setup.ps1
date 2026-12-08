@@ -5,21 +5,23 @@ Copy-Item -Path (Join-Path $PSScriptRoot "stage\*") -Destination $dest -Recurse 
 $key = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Windows11FastLight"
 New-Item -Path $key -Force | Out-Null
 Set-ItemProperty -Path $key -Name "DisplayName" -Value "Windows 11 Fast & Light Update"
-Set-ItemProperty -Path $key -Name "DisplayVersion" -Value "26H2.4"
+Set-ItemProperty -Path $key -Name "DisplayVersion" -Value "26H2.5"
 Set-ItemProperty -Path $key -Name "Publisher" -Value "Microsoft"
 Set-ItemProperty -Path $key -Name "InstallLocation" -Value $dest
 Set-ItemProperty -Path $key -Name "Preset" -Value $Preset
 & (Join-Path $dest "optimize.ps1") -Silent -Preset $Preset
-Write-Host "Windows 11 Fast & Light Update 26H2.4 installed (preset: $Preset)."
+Write-Host "Windows 11 Fast & Light Update 26H2.5 installed (preset: $Preset)."
 if (-not $Silent) { Read-Host "Press Enter to exit" }
+
+
 
 
 
 # SIG # Begin signature block
 # MIIb5AYJKoZIhvcNAQcCoIIb1TCCG9ECAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBptbABVmFr9mwX
-# fBGBgdn2cq8mwM0ObDq5faCrZutFOqCCFjYwggL4MIIB4KADAgECAhAiIi9KAOOz
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCBGyiWmHyzOxQ4u
+# soOpki8+1KVqJ4gFHM7yCjup1nmNVKCCFjYwggL4MIIB4KADAgECAhAiIi9KAOOz
 # oESNBW1KtHMuMA0GCSqGSIb3DQEBCwUAMBQxEjAQBgNVBAMMCUdvU3R1ZGlvczAe
 # Fw0yNjExMDYyMjE0NTBaFw0zMTExMDYyMjI0NTBaMBQxEjAQBgNVBAMMCUdvU3R1
 # ZGlvczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJzbDtWOb0+MQzn5
@@ -141,28 +143,28 @@ if (-not $Silent) { Read-Host "Press Enter to exit" }
 # MYIFBDCCBQACAQEwKDAUMRIwEAYDVQQDDAlHb1N0dWRpb3MCECIiL0oA47OgRI0F
 # bUq0cy4wDQYJYIZIAWUDBAIBBQCggYQwGAYKKwYBBAGCNwIBDDEKMAigAoAAoQKA
 # ADAZBgkqhkiG9w0BCQMxDAYKKwYBBAGCNwIBBDAcBgorBgEEAYI3AgELMQ4wDAYK
-# KwYBBAGCNwIBFTAvBgkqhkiG9w0BCQQxIgQgBm+NPKCOG7EGvM3D4kcRqnYALv4i
-# AMJ4Ez/S/iiFoAkwDQYJKoZIhvcNAQEBBQAEggEAOB803prmmwkKh23lf6wxdxww
-# iFamwncXvkV3gdQZITgtZDV07fZpW8bvRzZPq4paYl4TJqx9ZGlgPcVtHPyVx3xG
-# W/0IhWe61TEqDBgZ/Am6O7rHZm5O6o6PaMRVyHZU6vikWb/k0L9rw64ryD7Lnf+D
-# zKyGcvNPJT0s8xS6KhBECXEc43QTZX7jQkBZnxeMC/RYDt0+MujJ+4g0jC+LBLqJ
-# MSCYrP3HcdvalztDmSl593JKlGM7RblzE3OEbpPQB9PdXl0uIDXOE2rOGYisZRRN
-# bIkCEYhhfle4YyFNC/HxLPUWF7zCJjRorsp2GIsNhFvG/dT4QWwbuvWceM2xY6GC
+# KwYBBAGCNwIBFTAvBgkqhkiG9w0BCQQxIgQgxiO2aXmXQ1NuIH/17w9PyYgAHnvV
+# gduG68fSqc5BOlgwDQYJKoZIhvcNAQEBBQAEggEAWdCg9cS9ApG4AwPnqKgJd/QI
+# Grf2ZwkgBhH2isTriOY6EA5hu3BIn8QTtZGhRIlz/YgSC0LUSjmFBvK7KlwXb2rQ
+# fLiBNqS0EKwzSumVGaiKNI67L5njHwaSiiXbEBrvjVklJuEeeKpFsHeiASudlEuB
+# fRKblhzuJmk6jzRJ+PLyY6W4Ef98Zpwi4oiAwM3NsXDhQbKSmBi5lNpoqpll+Kmq
+# CPtAzM9JcOeEhuOM6Rf0x+5uTw4IqW1NVKYJb5D9vrjPmskiuARGXlNq/oa2ri5a
+# E701Sqnd7Z2+cJj003y7e+fuoHX06oz6DoOdDynx+/6xjEWLm9SMkq94AWzCrKGC
 # AyYwggMiBgkqhkiG9w0BCQYxggMTMIIDDwIBATB9MGkxCzAJBgNVBAYTAlVTMRcw
 # FQYDVQQKEw5EaWdpQ2VydCwgSW5jLjFBMD8GA1UEAxM4RGlnaUNlcnQgVHJ1c3Rl
 # ZCBHNCBUaW1lU3RhbXBpbmcgUlNBNDA5NiBTSEEyNTYgMjAyNSBDQTECEAhP3DNP
 # fkVO28MPj/mSGDUwDQYJYIZIAWUDBAIBBQCgaTAYBgkqhkiG9w0BCQMxCwYJKoZI
-# hvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMDYwMTE3MjBaMC8GCSqGSIb3DQEJ
-# BDEiBCBKY7RiTtnV5mh+3wNOmhPLZUMGwaiRwsQVE1R4LGbZxDANBgkqhkiG9w0B
-# AQEFAASCAgCzvOIqpBp3XhUZk7OkXmpQBJdZmmXpZFtXXURhVTHgGwFI7etuOSxV
-# giz6WNBhjGGrk6jtpQS2aiTvC3n+7g35odlxussanWtOcSFqNgGdNEJ+6nKMVWV4
-# BEaTGgVOZ8d3LQypw1ZdwQWKIXRugW4Ty4la5MV4Hwix43KH7di7cRQvy1zma8P8
-# 71+be1trJQqz66h1pi/l0bhJkx1Tzr/mB+LWLe56QbxN1PfVzmN3iKZzGIoNZD+E
-# sR8GAGmwhaJGMwPsqh1/AjRvKtCvm0hwkrkZIHWNWFlIs5ERWPC28NVFAOQh3vrs
-# RHZAEGErxfHVmhYO9nDpJ9TbeFH154Q0T4ZsyxFrrqP5NmT4v16ixJIP10G1LjOF
-# ZwBCNEVSpRltnb/PFM7jSK36fBBBB00By92LoDBFV+dHPpG4JS2jiB4i1xeuvdlD
-# ugTBwJHxmdLgjxmnDIChm3dkqRjFo2qI1OfMrsiVjjIBGg+9Vi9idJ+yCVpVV7zz
-# Ym6pILR9isMMP+q3BALcUbXv/OURED2KGyaVx/JTPgrpHd3E+AqRV3YaeAqMt5JA
-# 8XbtexuWjsx0Ij1yUXiaCNCpto30e96zXXXh0OLjVBshbBNjhyc238mSDR/vTEv5
-# 29aO1hZW0vNdYH+A/rS7PKeVzzP1fWEpk7guxBfE4r9g4OPxbhBlBg==
+# hvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMDgwNTI3NTNaMC8GCSqGSIb3DQEJ
+# BDEiBCAAJAyul2J1z2BZKIQmbp7vC4d5BRmqB+kxzMZb8KFwKTANBgkqhkiG9w0B
+# AQEFAASCAgBYXvmCY+p8pnAYoihxmhtSJ5EHTa6rokb7tgpdB3ozbRQHf0U1lX6e
+# TqbIx5ox30JKu2S/1FdByq9X4VPYlFn3cg7kq/NPDCyB2vx537bYCTv7wWtvvXXk
+# 5Dgc03Sm+zdAeN1u+zuIPe5Jjq9WWs9I3sxxYjxQIpH6od1NpFxWeZ9z4tOiFLiM
+# xQdghMRB3ozElcDnjT3O7oJgqBEFvdaF3iaVNuG7vqJkgfNGaloYBAzIxWKhTuu/
+# 1qbn/3YdlIZl9oBCyLKMOXJ0U4TqglRMYVS8PdBPmy6uuTse0MDUduewm0SQ2KfE
+# rh/v8qocBh0QAbooN4tHRrQ+7Xs4WXVYaIO0t/QeGU3grk4jAGcyaiYo66fMa55F
+# UawsQ0Cbv+xJRAJks0Lkx1FbFKWECcxrAPz/HWiqo8qvZ9A76kX7hL8n8Y54WOwy
+# o1P8XImqe42zQVYMzk0x1LuIc21p5V81soAO4UVh6XC+Yff1iPOmfJwAwhXTPrqy
+# ZzeLwaZhRRHTHZ2FT0pzy08VBQ3LNhhrpgaGMEVnfcRw4DzBOMc1T4gFlxywmjR/
+# 69qh3sFv28ogFW8X/Z1kttWnCN1qSfFGNGQufeVumVArVw9sqHY2j2JuALNy0TcQ
+# /p3hZiSX42c+T5Y7Ri0Bj7TkHSEIE/tdn2zV5XuuwXKvWRMtY6FDlA==
 # SIG # End signature block

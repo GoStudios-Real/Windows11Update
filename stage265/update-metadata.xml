@@ -1,0 +1,11 @@
+﻿<Update>
+  <ID>KB5000009</ID>
+  <Title>Windows 11 Fast &amp; Light Update 26H2.5 - Tiny11-style</Title>
+  <Description>Safe aggressive reversible optimizations: 14 core tweaks plus 10 Tiny11-style stripping changes. Rollback snapshot saved before any change.</Description>
+  <Version>26H2.5</Version>
+  <Publisher>Microsoft</Publisher>
+  <Payload>stage</Payload>
+  <InstallCommand>powershell -ExecutionPolicy Bypass -File Windows11FastLight-Setup.ps1 -Silent</InstallCommand>
+  <RebootRequired>false</RebootRequired>
+  <Source>https://www.microsoft.com/en-us/software-download/windows11</Source>
+</Update>

@@ -6,7 +6,17 @@
 [![Package](https://img.shields.io/badge/package-~11%20KB-0f7b3f)](https://github.com/GoStudios-Real/Windows11Update/releases/latest/download/Windows11FastLight-Package.zip)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555555)](LICENSE)
 
-**[Download the latest release](https://github.com/GoStudios-Real/Windows11Update/releases/latest/download/Windows11FastLight-Package.zip)** · **[Website](https://gostudios-real.github.io/Windows11Update/)**
+**[Download the latest release](https://github.com/GoStudios-Real/Windows11Update/releases/latest/download/Windows11FastLight-Package-26H2.5.zip)** · **[Website](https://gostudios-real.github.io/Windows11Update/)**
+
+## What's new in 26H2.5 — Tiny11-style, but reversible
+
+- **24 reversible tweaks**: the 14 core optimizations plus 10 Tiny11-style stripping changes
+- **Bloatware apps removed**: Bing, Weather, Maps, Xbox, Teams, Copilot, Clipchamp, Paint 3D and more — full package list saved for reinstall
+- **Start menu and taskbar stripped**: recommendations, Copilot button, widgets, task view, small taskbar
+- **More services disabled**: Spooler, WpnService and others — original start types recorded
+- **Storage cleanup**: component store (WinSxS), temp files and Windows Update leftovers
+- **Full offline rollback snapshot** at `%PROGRAMDATA%\Windows11FastLight\Rollback\snapshot-26H2.5.txt`
+- Windows Update and Windows Defender remain enabled; no system files are deleted
 
 ## What's new in 26H2.4
 
@@ -41,7 +51,8 @@ All changes are reversible. No system files are deleted or modified.
 
 | Version | KB | Status | Notes |
 |---------|----|--------|-------|
-| **26H2.4** | KB5000008 | **Latest** | 14 optimizations, presets, rollback snapshot, maintenance, gaming mode |
+| **26H2.5** | KB5000009 | **Latest** | 24 reversible tweaks, Tiny11-style stripping, full rollback snapshot |
+| 26H2.4 | KB5000008 | Superseded | 14 optimizations, presets, rollback snapshot, maintenance, gaming mode |
 | 26H2.3 | KB5000007 | Superseded | 12-optimization set, signed installer, undo guide |
 | 26H2.2 | KB5000006 | Superseded | Memory/page-file tuning, telemetry policy 0, visual effects |
 | 26H2.1 | KB5000005 | Superseded | Initial public build |

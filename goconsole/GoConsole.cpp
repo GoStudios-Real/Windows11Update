@@ -1,4 +1,4 @@
-// =============================================================================
+﻿// =============================================================================
 // GoConsole Mode - Xbox-style full-screen dashboard for Windows 11 Update
 // Built with Microsoft Visual C++ (MSVC) / Win32 GDI. No external UI framework.
 //
@@ -33,8 +33,8 @@ namespace fs = std::filesystem;
 // ----------------------------- constants -------------------------------------
 static const wchar_t* APP_TITLE   = L"GoConsole Mode";
 static const wchar_t* UPDATE_NAME = L"Windows 11 Update";
-static const wchar_t* UPDATE_VER  = L"26H2.4";
-static const wchar_t* UPDATE_KB   = L"KB5000008";
+static const wchar_t* UPDATE_VER  = L"26H2.5";
+static const wchar_t* UPDATE_KB   = L"KB5000009";
 static const wchar_t* REPO_URL    = L"https://github.com/GoStudios-Real/Windows11Update";
 static const wchar_t* SITE_URL    = L"https://gostudios-real.github.io/Windows11Update/";
 static const wchar_t* UNINSTALL_KEY =
@@ -198,7 +198,7 @@ static std::vector<Tile> g_tiles = {
     { L"Install update",   L"Apply the signed optimization package",  0, ACT_INSTALL,  C_ACCENT },
     { L"Verify",           L"Check version and service state",        1, ACT_VERIFY,   C_ACCENT2 },
     { L"Undo changes",     L"Restore services and telemetry",         2, ACT_UNDO,     C_AMBER  },
-    { L"Version history",  L"26H2.4, 26H2.3, 26H2.2 and 26H2.1",     3, ACT_VERSIONS, C_ACCENT },
+    { L"Version history",  L"26H2.5, 26H2.4, 26H2.3 and 26H2.2",     3, ACT_VERSIONS, C_ACCENT },
     { L"System status",    L"Live installation and services",         4, ACT_STATUS,   C_LIME   },
     { L"Refresh",          L"Reload current system state",            5, ACT_REFRESH,  C_ACCENT2 },
     { L"Select preset",    L"Balanced / Performance / Privacy",       6, ACT_PRESET,   C_LIME   },
@@ -377,7 +377,7 @@ static void drawHome(HDC hdc) {
     int hx = 48, hy = 150, hw = g_w - 96, hh = 118;
     roundRect(hdc, hx, hy, hw, hh, 16, cr(C_PANEL), cr(C_ACCENT), 2);
     textOut(hdc, hx + 26, hy + 20, L"FAST  /  QUICK  /  LIGHT", 14, C_ACCENT2, true);
-    textOut(hdc, hx + 26, hy + 48, L"14 reversible optimizations in one signed package", 22, C_TEXT, true);
+    textOut(hdc, hx + 26, hy + 48, L"24 reversible optimizations in one signed package (Tiny11-style)", 22, C_TEXT, true);
     textOut(hdc, hx + 26, hy + 84, L"Status: " + g.installedVersion, 15, C_MUTED);
     std::wstring svc = g.services;
     if (svc.size() > 80) svc = svc.substr(0, 80) + L"...";
@@ -403,7 +403,7 @@ static void drawHome(HDC hdc) {
     // footer
     textOut(hdc, 48, g_h - 62, L"\u2190 \u2192 \u2191 \u2193 / WASD  Navigate      Enter / A  Select      F11  Fullscreen      Esc  Exit", 14, C_MUTED);
     textOut(hdc, 48, g_h - 36, g.statusLine, 13, C_ACCENT2);
-    textRight(hdc, g_w - 48, g_h - 36, L"GoConsole v1.2  |  " + std::wstring(UPDATE_KB), 13, C_MUTED);
+    textRight(hdc, g_w - 48, g_h - 36, L"GoConsole v1.3  |  " + std::wstring(UPDATE_KB), 13, C_MUTED);
 }
 
 static void drawDetail(HDC hdc) {
@@ -544,9 +544,12 @@ static void doAction(int action) {
 
     case ACT_VERSIONS:
         setDetail(L"Version history", {
-            L"26H2.4   KB5000008   LATEST",
-            L"   14 optimizations, presets, offline rollback snapshot",
-            L"   scheduled maintenance, gaming/performance mode",
+            L"26H2.5   KB5000009   LATEST",
+            L"   24 reversible tweaks, Tiny11-style stripping",
+            L"   Start/taskbar cleanup, app removal, full rollback",
+            L"",
+            L"26H2.4   KB5000008   superseded",
+            L"   14 optimizations, presets, rollback snapshot",
             L"",
             L"26H2.3   KB5000007   superseded",
             L"   12 optimizations, signed installer, undo guide",
@@ -593,9 +596,9 @@ static void doAction(int action) {
             return;
         }
         showDialog(L"Install Windows 11 Update",
-                   L"Apply 14 optimizations with preset: " + g_preset + L"\n"
-                   L"The installer is signed and saves an offline\n"
-                   L"rollback snapshot before making changes.");
+                   L"Apply 24 Tiny11-style reversible tweaks\n"
+                   L"(preset: " + g_preset + L"). The installer is signed\n"
+                   L"and saves an offline rollback snapshot first.");
         break;
     }
 
@@ -851,3 +854,4 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int) {
 
     return 0;
 }
+

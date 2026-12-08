@@ -46,7 +46,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap header-inner">
   <a class="brand" href="https://gostudios-real.github.io/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 5.8L20 10l-6.1 2.2L12 18l-1.9-5.8L4 10l6.1-2.2z" fill="currentColor"/></svg></span><span>Windows 11 Update</span></a>
-  <nav><a href="#features">Features</a><a href="#versions">Versions</a><a href="#goconsole">GoConsole</a><a href="#links">Links</a><a href="https://gostudios-real.github.io/">GoStudios hub</a></nav>
+  <nav><a href="#features">Features</a><a href="#tiny">Tiny11-style</a><a href="#versions">Versions</a><a href="#goconsole">GoConsole</a><a href="#links">Links</a><a href="https://gostudios-real.github.io/">GoStudios hub</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -80,10 +80,28 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <p class="muted">Before any change, 26H2.4 saves your service states, telemetry value and hibernation status to <code>%PROGRAMDATA%\Windows11FastLight\Rollback\snapshot-26H2.4.txt</code>.</p>
 </div></section>
 
+<section class="section" id="tiny"><div class="wrap">
+  <p class="eyebrow">New / 26H2.5</p>
+  <h2>Tiny11-style, but reversible</h2>
+  <p class="muted">26H2.5 makes Windows 11 lighter the Tiny11 way — strips the stuff you don't use — without deleting system files or locking you in. A full rollback snapshot is saved before anything changes.</p>
+  <table class="table"><thead><tr><th>What it strips</th><th>Reversible?</th></tr></thead><tbody>
+    <tr><td>Bloatware apps (Bing, Weather, Maps, Xbox, Teams, Copilot, Clipchamp, Paint 3D and more)</td><td><span class="new">Yes</span> — package list saved for reinstall</td></tr>
+    <tr><td>Start menu recommendations, Copilot and taskbar widgets</td><td><span class="new">Yes</span> — registry values</td></tr>
+    <tr><td>Extra background services (Spooler, WpnService and 11 more)</td><td><span class="new">Yes</span> — start types recorded</td></tr>
+    <tr><td>Component store, temp files and Windows Update leftovers</td><td><span class="new">Yes</span> — Windows rebuilds cache</td></tr>
+    <tr><td>Hibernation, notifications, content delivery, optional features</td><td><span class="new">Yes</span> — settings saved</td></tr>
+  </tbody></table>
+  <p class="muted" style="margin-top:14px">Windows Update and Windows Defender stay enabled. No system files are deleted.</p>
+  <pre><code>powershell -ExecutionPolicy Bypass -File Windows11FastLight-Setup.ps1 -Silent
+<span class="cmd"># Rollback snapshot:</span> %PROGRAMDATA%\Windows11FastLight\Rollback\snapshot-26H2.5.txt</code></pre>
+  <div class="links"><a href="https://github.com/GoStudios-Real/Windows11Update/releases/tag/v26H2.5">Download 26H2.5</a></div>
+</div></section>
+
 <section class="section" id="versions"><div class="wrap">
   <h2>Versions</h2>
   <table class="table"><thead><tr><th>Version</th><th>KB</th><th>Status</th><th>Notes</th></tr></thead><tbody>
-    <tr><td><code>26H2.4</code></td><td>KB5000008</td><td><span class="new">LATEST</span></td><td>14 optimizations, presets, rollback snapshot, scheduled maintenance, gaming mode</td></tr>
+    <tr><td><code>26H2.5</code></td><td>KB5000009</td><td><span class="new">LATEST</span></td><td>24 reversible tweaks, Tiny11-style stripping, full rollback snapshot</td></tr>
+    <tr><td><code>26H2.4</code></td><td>KB5000008</td><td>superseded</td><td>14 optimizations, presets, rollback snapshot, scheduled maintenance, gaming mode</td></tr>
     <tr><td><code>26H2.3</code></td><td>KB5000007</td><td>superseded</td><td>12 optimizations, signed installer, undo guide</td></tr>
     <tr><td><code>26H2.2</code></td><td>KB5000006</td><td>superseded</td><td>Memory/page-file tuning, telemetry policy</td></tr>
     <tr><td><code>26H2.1</code></td><td>KB5000005</td><td>superseded</td><td>Initial public build</td></tr>
